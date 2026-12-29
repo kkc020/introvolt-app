@@ -28,6 +28,9 @@ a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-
 .sprung { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 8px 16px; background: var(--papier); color: var(--tinte); border-radius: 8px; }
 .sprung:focus { top: 16px; }
 
+/* Der Wechsel zwischen Deutsch und Englisch, auf jeder Seite oben rechts. */
+.sprache { display: block; width: fit-content; margin: 0 max(12px, calc((100% - 44rem) / 2 + 12px)) 0 auto; padding: 10px 12px; color: var(--schrift); }
+
 /* Oben auf der Hilfeseite: die Hütte. Auf dem iPhone steht der Name im freien Himmel. */
 .bild { position: relative; }
 .bild img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 10; object-fit: cover; object-position: 0 100%; }
@@ -42,7 +45,7 @@ a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-
   .bild picture::after { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(rgb(9 18 38 / .72), rgb(9 18 38 / .5) 45%, rgb(9 18 38 / 0)); }
 }
 
-.klein { max-width: 44rem; margin: 0 auto; padding: 24px 24px 0; }
+.klein { max-width: 44rem; margin: 0 auto; padding: 0 24px; }
 .klein a { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; color: var(--schrift); font: 600 1.6rem/1 Vollkorn, serif; text-decoration: none; }
 .klein img { border-radius: 12px; }
 
@@ -70,11 +73,12 @@ footer a[aria-current] { color: var(--leise); text-decoration: none; }
 
 /* Auf dem iPad und am Computer: Name und Bild nebeneinander, darunter die Fragen links und die Karten rechts */
 @media (min-width: 760px) {
-  .bild { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 48px; max-width: 1080px; margin: 0 auto; padding: 40px 40px 8px; }
+  .bild { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 48px; max-width: 1080px; margin: 0 auto; padding: 8px 40px 8px; }
   .bild picture { grid-area: 1 / 2 / 3 / 3; }
   .bild img { aspect-ratio: 11 / 10; border-radius: 28px; }
   .bild div { position: static; align-self: end; padding: 0; text-align: left; }
   .bild h1 { font-size: clamp(3.6rem, 7.4vw, 5.4rem); }
+  .sprache:has(+ .bild) { margin-right: max(28px, calc((100% - 1080px) / 2 + 28px)); }
   .bild div p { font-size: clamp(1.6rem, 2.8vw, 2rem); }
   .bild > p { align-self: start; margin: 0; padding: 20px 0 0; border-radius: 0; background: none; }
   .bild + main, .bild ~ footer ul { max-width: 1080px; padding-inline: 40px; }
