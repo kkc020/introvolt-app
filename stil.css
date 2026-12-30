@@ -28,16 +28,18 @@ a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-
 .sprung { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 8px 16px; background: var(--papier); color: var(--tinte); border-radius: 8px; }
 .sprung:focus { top: 16px; }
 
-/* Der Wechsel zwischen Deutsch und Englisch, auf jeder Seite oben rechts. */
-.sprache { display: block; width: fit-content; margin: 0 max(12px, calc((100% - 44rem) / 2 + 12px)) 0 auto; padding: 10px 12px; color: var(--schrift); }
+/* Oben rechts auf jeder Seite: der Wechsel der Sprache, auf der Startseite auch Hilfe und Brief. */
+.oben { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 44rem; margin: 0 auto; padding: 0 12px; }
+.oben a { padding: 10px 12px; color: var(--schrift); }
 
-/* Oben auf der Hilfeseite: die Hütte. Auf dem iPhone steht der Name im freien Himmel. */
+/* Oben auf der Startseite: die Hütte. Auf dem iPhone steht der Name im freien Himmel. */
 .bild { position: relative; }
 .bild img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 10; object-fit: cover; object-position: 0 100%; }
 .bild div { position: absolute; left: 0; right: 0; top: 0; padding: 8vw 24px 0; text-align: center; }
 .bild h1 { font-size: clamp(3rem, 14.5vw, 6rem); line-height: 1; }
 .bild div p { margin-top: .4rem; font-size: clamp(1.4rem, 6vw, 2.2rem); line-height: 1.2; }
 .bild > p { position: relative; margin: -28px 0 0; padding: 32px 24px 0; border-radius: 28px 28px 0 0; background: var(--seite); font-size: 1.45rem; line-height: 1.4; text-wrap: pretty; }
+.bild small { display: block; margin-top: 8px; color: var(--leise); font-size: 1.2rem; }
 
 /* Nachts wird der Himmel hinter dem Namen etwas dunkler, damit Wolken und Sterne nicht stören. */
 @media (prefers-color-scheme: dark) and (max-width: 759.98px) {
@@ -52,6 +54,23 @@ a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-
 main { max-width: 44rem; margin: 0 auto; padding: 32px 24px 48px; }
 main > h2 { margin-top: 2.25rem; }
 .hinweis { margin: 0 0 32px; padding: 16px 20px; border: 2px solid var(--akzent); border-radius: 14px; }
+
+/* Die Startseite: vier Bilder aus der App, dann der Datenschutz und der Brief von Kaan */
+.bild + main { padding-top: 64px; }
+.stueck { margin: 0 0 72px; }
+.stueck h2, .daten h2 { margin: 0; }
+.stueck p { margin-top: 12px; max-width: 32rem; text-wrap: pretty; }
+.stueck picture { display: block; margin-top: 28px; }
+.stueck img { display: block; width: min(100%, 300px); height: auto; margin: 0 auto; border: 1px solid var(--linie); border-radius: 36px; }
+.daten { margin: 0 0 72px; padding: 40px 0; border-block: 1px solid var(--linie); }
+.brief { scroll-margin-top: 24px; overflow: hidden; border: 1px solid var(--papierrand); border-radius: 16px; background: var(--papier); color: var(--tinte); }
+.brief img { display: block; width: 100%; height: auto; }
+.brief div { padding: 28px 24px 32px; }
+.brief h2 { margin: 0; }
+.brief p { margin-top: 14px; }
+.brief .name { font: 600 1.7rem/1.2 Vollkorn, serif; }
+.brief .knopf { display: inline-block; margin: 0; }
+.brief a:focus-visible { outline-color: var(--tinte); }
 
 /* Papier ist immer hell, auch nachts. Genau wie in der App. */
 .papier { padding: 24px; border: 1px solid var(--papierrand); border-radius: 16px; background: var(--papier); color: var(--tinte); }
@@ -78,17 +97,31 @@ footer a[aria-current] { color: var(--leise); text-decoration: none; }
   .bild img { aspect-ratio: 11 / 10; border-radius: 28px; }
   .bild div { position: static; align-self: end; padding: 0; text-align: left; }
   .bild h1 { font-size: clamp(3.6rem, 7.4vw, 5.4rem); }
-  .sprache:has(+ .bild) { margin-right: max(28px, calc((100% - 1080px) / 2 + 28px)); }
+  .oben:has(+ .bild) { max-width: 1080px; padding: 0 28px; }
   .bild div p { font-size: clamp(1.6rem, 2.8vw, 2rem); }
   .bild > p { align-self: start; margin: 0; padding: 20px 0 0; border-radius: 0; background: none; }
   .bild + main, .bild ~ footer ul { max-width: 1080px; padding-inline: 40px; }
-  .bild + main { padding-top: 48px; }
-  .spalten { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 64px; align-items: start; }
+  .bild + main { padding-top: 96px; }
+  .stueck { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; margin-bottom: 96px; }
+  .stueck h2, .daten h2, .brief h2 { font-size: 2.3rem; }
+  .stueck picture { margin: 0; }
+  .stueck:nth-of-type(even) div { order: 2; }
+  .daten { padding: 56px 0; margin-bottom: 96px; }
+  .brief div { padding: 40px 48px 48px; }
+  .klein:has(+ main .spalten), main:has(.spalten), main:has(.spalten) ~ footer ul { max-width: 1080px; padding-inline: 40px; }
+  .oben:has(~ main .spalten) { max-width: 1080px; padding: 0 28px; }
+  .spalten { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 64px; align-items: start; }
   .fragen { grid-column: 1; margin: 0; }
   .papier { grid-column: 2; }
   .fragen:nth-of-type(2) { grid-row: 1 / span 3; }
   .fragen:nth-of-type(4) { margin-top: 24px; }
 }
 
+/* Erst am Computer ist neben dem Brief Platz für das ganze Buch der Katze. */
+@media (min-width: 1000px) {
+  .brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .brief img { height: 100%; object-fit: cover; object-position: 60% 50%; }
+}
+
 /* Ausgedruckt zählt nur der Text. */
-@media print { .bild, .klein img, footer { display: none; } }
+@media print { .bild, .klein img, .stueck picture, .brief img, .oben, footer { display: none; } }
